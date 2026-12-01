@@ -1,0 +1,28 @@
+#!/usr/bin/python3
+"""raiz: roda um comando como root pelo serviço raizd. Uso: raiz 'comando' (ou raiz comando args...)"""
+import socket
+import struct
+import sys
+
+if len(sys.argv) < 2:
+    sys.exit("uso: raiz 'comando'")
+cmd = sys.argv[1] if len(sys.argv) == 2 else " ".join(sys.argv[1:])
+s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+s.connect("/run/raiz.sock")
+dados = cmd.encode()
+s.sendall(struct.pack(">I", len(dados)) + dados)
+rc = 255
+saida = sys.stdout.buffer
+while True:
+    cab = s.recv(5, socket.MSG_WAITALL)
+    if len(cab) < 5:
+        break
+    tipo, n = cab[:1], struct.unpack(">I", cab[1:])[0]
+    corpo = s.recv(n, socket.MSG_WAITALL)
+    if tipo == b"o":
+        saida.write(corpo)
+        saida.flush()
+    elif tipo == b"r":
+        rc = struct.unpack(">i", corpo)[0]
+        break
+sys.exit(rc)

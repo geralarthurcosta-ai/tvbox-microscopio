@@ -1,0 +1,6 @@
+#!/bin/sh
+# Desligamento: para o microscópio, grava o log do kernel e desmonta tudo em modo leitura.
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+dmesg > /mnt/cache/estacao-dmesg.txt 2>/dev/null
+sync
+umount -a -r 2>/dev/null

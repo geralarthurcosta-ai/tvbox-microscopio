@@ -1,0 +1,374 @@
+# Comandos de voz da estação de microscópio — modelos de frase no formato do hassil (Home Assistant).
+#
+# O texto que chega aqui já vem do whisper SEM acentos, em minúsculas e sem pontuação.
+# Sintaxe: (a|b) = alternativas, [x] = opcional, {lista} = campo, <regra> = trecho reutilizável.
+# Frases que não casam com nenhum modelo vão para a rede neural (nlu.emb), que generaliza.
+# Para ensinar uma frase nova, basta acrescentar aqui e reiniciar a estação.
+language: pt
+
+skip_words:
+  - por favor
+  - ai
+  - agora
+  - pra mim
+  - entao
+  - ei
+  - pode
+  - rapidinho
+  - so
+  - consegue
+  - quero
+
+expansion_rules:
+  a: "[o|a|os|as|um|uma]"
+  pra: "(pra|para|pro|ao|a)"
+  imagem: "(imagem|tela|foto)"
+
+intents:
+  foto:
+    data:
+      - sentences:
+          - "(tira|tirar|bate|bater|faz|fazer|faca|clica|clicar) <a> (foto|fotografia|retrato)"
+          - "fotografa[r] [isso|essa|esse|aqui]"
+          - "[uma] foto"
+          - "captura[r] [a imagem|isso]"
+          - "registra[r] [isso|a imagem]"
+          - "salva[r] a imagem"
+
+  gravar:
+    data:
+      - sentences:
+          - "(grava|gravar|filma|filmar)"
+          - "(comeca|comecar|inicia|iniciar|liga|ligar) [a] (gravacao|gravar|filmar|o video)"
+          - "(grava|faz|fazer) um video"
+
+  parar:
+    data:
+      - sentences:
+          - "(para|parar|pare|chega|encerra|finaliza|termina|corta|stop)"
+          - "(para|parar|pare|encerra|termina|desliga) [de] (a gravacao|gravar|o video|de gravar)"
+
+  zoom_valor:
+    data:
+      - sentences:
+          - "zoom [em|de] {n} [vezes|x]"
+          - "(coloca|deixa|poe) [o] zoom [em] {n} [vezes]"
+          - "(aumento|ampliacao) [de] {n} [vezes]"
+          - "{n} vezes"
+
+  zoom_max:
+    data:
+      - sentences:
+          - "zoom (maximo|total|todo)"
+          - "(aproxima|amplia) (tudo|o maximo|ao maximo)"
+          - "(maximo|todo o) zoom"
+
+  zoom_min:
+    data:
+      - sentences:
+          - "sem zoom"
+          - "zoom (minimo|zero)"
+          - "(tira|tirar) (o|todo o) zoom"
+          - "(afasta|afastar) (tudo|o maximo|ao maximo)"
+
+  zoom_mais:
+    data:
+      - sentences:
+          - "[mais] zoom"
+          - "(aumenta|aumentar) [o] zoom"
+          - "(aproxima|aproximar|amplia|ampliar) [mais|um pouco]"
+          - "(chega|vai) mais perto"
+          - "zoom in"
+
+  zoom_menos:
+    data:
+      - sentences:
+          - "menos zoom"
+          - "(diminui|diminuir|reduz|reduzir|tira) [o] zoom"
+          - "(afasta|afastar) [mais|um pouco]"
+          - "mais longe"
+          - "zoom out"
+
+  mover_esq:
+    data:
+      - sentences:
+          - "[vai|move|mover|anda|joga|desloca] [um pouco|mais] <pra> [o lado] esquerd(a|o)"
+          - "esquerda"
+  mover_dir:
+    data:
+      - sentences:
+          - "[vai|move|mover|anda|joga|desloca] [um pouco|mais] <pra> [o lado] direit(a|o)"
+          - "direita"
+  mover_cima:
+    data:
+      - sentences:
+          - "(sobe|subir) [um pouco|mais] [a imagem]"
+          - "[vai|move|mover|joga] [um pouco|mais] pra cima"
+  mover_baixo:
+    data:
+      - sentences:
+          - "(desce|descer) [um pouco|mais] [a imagem]"
+          - "[vai|move|mover|joga] [um pouco|mais] pra baixo"
+  centralizar:
+    data:
+      - sentences:
+          - "centraliza[r] [a imagem]"
+          - "[volta|coloca|poe] (no|pro) (centro|meio)"
+
+  congelar:
+    data:
+      - sentences:
+          - "(congela|congelar|descongela|descongelar|trava|destrava|pausa) [a imagem]"
+
+  reticula:
+    data:
+      - sentences:
+          - "[liga|desliga|mostra|tira|esconde] [a] (reticula|mira)"
+
+  brilho_mais:
+    data:
+      - sentences:
+          - "mais (claro|brilho|luz)"
+          - "(clareia|clarear|aumenta|sobe) [o] brilho"
+          - "(clareia|clarear)"
+          - "(ta|esta) [muito] escuro"
+  brilho_valor:
+    data:
+      - sentences:
+          - "(brilho|claridade) [em|no|de|para|pra] {pct} [por cento]"
+          - "(coloca|poe|deixa) [o] brilho [em|no] {pct} [por cento]"
+
+  brilho_menos:
+    data:
+      - sentences:
+          - "mais escuro"
+          - "menos (brilho|luz)"
+          - "(escurece|escurecer|diminui|baixa) [o] brilho"
+          - "(escurece|escurecer)"
+          - "(ta|esta) [muito] claro [demais]"
+
+  galeria:
+    data:
+      - sentences:
+          - "[abre|abrir|mostra|mostrar|ver] [a] galeria"
+          - "(mostra|ver|abre) [as] [minhas] fotos [da placa]"
+
+  proxima:
+    data:
+      - sentences:
+          - "(proxima|proximo|seguinte|avanca|passa) [foto|imagem|video]"
+  anterior:
+    data:
+      - sentences:
+          - "[a] anterior"
+          - "(foto|imagem) anterior"
+          - "volta (uma|a foto|a anterior)"
+  sair:
+    data:
+      - sentences:
+          - "(sai|sair|fecha|fechar) [da galeria|a galeria|isso]"
+          - "volta[r] (pro|ao) vivo"
+
+  tocar:
+    data:
+      - sentences:
+          - "(toca|tocar|reproduz|reproduzir|play|roda|assistir) [o|esse] [video]"
+
+  comparar:
+    data:
+      - sentences:
+          - "(compara|comparar|comparacao) [com a] [ultima|anterior] [foto]"
+          - "(compara|comparar) com a (foto|imagem) (anterior|de antes)"
+          - "antes e depois"
+
+  abrir:
+    data:
+      - sentences:
+          - "(abre|abrir|entra|entrar|seleciona|escolhe|escolher) [essa|esse|esta|este|aqui|ela|ele|isso]"
+
+  ouvir_notas:
+    data:
+      - sentences:
+          - "(ouvir|ouve|escutar|escuta|toca|tocar|reproduz) [as|a] (notas|nota|anotacao|anotacoes|gravacao|gravacoes) [de voz]"
+
+  mostrar_anotacoes:
+    data:
+      - sentences:
+          - "(mostra|mostrar|esconde|esconder|tira|liga|desliga) [as] (anotacoes|marcacoes|notas|pinos)"
+
+  desfazer_pino:
+    data:
+      - sentences:
+          - "(desfaz|desfazer|apaga o pino|remove o pino|tira o pino|apaga o ultimo pino)"
+
+  pronto:
+    data:
+      - sentences:
+          - "(pronto|terminei|acabou|termina|terminar|fim) [a marcacao]"
+
+  pagina_proxima:
+    data:
+      - sentences:
+          - "(proxima|seguinte|outra) pagina"
+          - "(passa|vira) [a] pagina"
+  pagina_anterior:
+    data:
+      - sentences:
+          - "pagina anterior"
+          - "volta [a|uma] pagina"
+  fechar_ajuda:
+    data:
+      - sentences:
+          - "(fecha|fechar|sai|sair) [da|a] ajuda"
+
+  tela_limpa:
+    data:
+      - sentences:
+          - "(tela limpa|limpa a tela)"
+          - "(esconde|tira|mostra) (tudo|os avisos|as informacoes)"
+
+  tela:
+    data:
+      - sentences:
+          - "(apaga|desliga|liga|acende) a (tela|imagem)"
+          - "tela preta"
+
+  ajuda:
+    data:
+      - sentences:
+          - "[me] ajuda"
+          - "[mostra|mostrar] [a] ajuda"
+          - "(quais sao os|mostra os) comandos"
+          - "o que eu posso falar"
+
+  voltar:
+    data:
+      - sentences:
+          - "volta[r] [tudo] [ao|pro] normal"
+          - "(volta|voltar|sobe|subir|retorna|retornar)"
+          - "(reseta|resetar|restaura|restaurar|zera) [tudo]"
+
+  apagar_foto:
+    data:
+      - sentences:
+          - "(apaga|apagar|deleta|deletar|exclui|excluir|remove|remover) [a|essa] [ultima] foto"
+
+  nova_placa:
+    data:
+      - sentences:
+          - "(nova placa|placa nova) [chamada] [{nome}]"
+          - "(cria|criar|comeca|comecar|inicia|iniciar) [uma] [nova] placa [nova] [chamada] [{nome}]"
+
+  abrir_placa:
+    data:
+      - sentences:
+          - "(abre|abrir|usa|usar|volta|voltar|vai|ir|muda|mudar|troca|trocar) (para|pra|pro|na|a|o) placa {nome}"
+          - "(abre|abrir|usa|usar) [a] placa {nome}"
+
+  listar_placas:
+    data:
+      - sentences:
+          - "(mostra|mostrar|lista|listar|ver|quais) [as|sao as] placas"
+          - "lista de placas"
+
+  nomear_placa:
+    data:
+      - sentences:
+          - "(nome|nomear|dar nome|da nome) [a|da|na] placa"
+          - "(abre|abrir|mostra) o teclado"
+
+  renomear_placa:
+    data:
+      - sentences:
+          - "(renomeia|renomear) [a placa] [<pra>] [{nome}]"
+          - "(troca|trocar|muda|mudar) o nome [da placa] [<pra>] [{nome}]"
+          - "o nome da placa e {nome}"
+          - "chama a placa de {nome}"
+
+  apagar_placa:
+    data:
+      - sentences:
+          - "(apaga|apagar|deleta|deletar|exclui|excluir|remove|remover) [essa|a] placa [inteira|toda]"
+          - "apaga tudo [dessa|da] placa"
+
+  girar:
+    data:
+      - sentences:                     # "gira" sozinho avança 90°; com número vai para o ângulo
+          - "(gira|girar|roda|rodar|vira|virar) [a imagem|a tela] [(pra|para|em)] [{graus} [graus]]"
+      - sentences:
+          - "[deixa|poe|coloca] [a imagem] de cabeca pra baixo"
+          - "(gira|girar|roda|rodar|vira|virar) [a imagem] (de cabeca pra baixo|ao contrario)"
+        slots:
+          graus: 180
+
+  marcar:
+    data:
+      - sentences:
+          - "(marca|marcar|marcacao|pino|coloca um pino|poe um pino)"
+          - "(quero|vou) marcar"
+
+  nota:
+    data:
+      - sentences:
+          - "(anota|anotar|anotacao|nota|observacao|registra que|escreve) {nota}"
+
+  sim:
+    data:
+      - sentences:
+          - "(sim|isso|confirma|confirmo|claro|certo|ok|beleza|ta bom|positivo|e isso|manda ver|pode sim)"
+  nao:
+    data:
+      - sentences:
+          - "(nao|cancela|cancelar|deixa|deixa pra la|esquece|negativo|nem pensar)"
+
+lists:
+  pct:
+    values:
+      - in: "(zero|0)"
+        out: 0
+      - in: "(dez|10)"
+        out: 10
+      - in: "(vinte|20)"
+        out: 20
+      - in: "(trinta|30)"
+        out: 30
+      - in: "(quarenta|40)"
+        out: 40
+      - in: "(cinquenta|50|metade)"
+        out: 50
+      - in: "(sessenta|60)"
+        out: 60
+      - in: "(setenta|70)"
+        out: 70
+      - in: "(oitenta|80)"
+        out: 80
+      - in: "(noventa|90)"
+        out: 90
+      - in: "(cem|100|maximo)"
+        out: 100
+  graus:
+    values:
+      - in: "(zero|0)"
+        out: 0
+      - in: "(noventa|90)"
+        out: 90
+      - in: "(cento e oitenta|180)"
+        out: 180
+      - in: "(duzentos e setenta|270)"
+        out: 270
+  n:
+    values:
+      - in: "(um e meio|1 e meio|1 5|1.5)"
+        out: 1.5
+      - in: "(um|uma|1)"
+        out: 1
+      - in: "(dois|duas|2)"
+        out: 2
+      - in: "(tres|3)"
+        out: 3
+      - in: "(quatro|4)"
+        out: 4
+  nome:
+    wildcard: true
+  nota:
+    wildcard: true

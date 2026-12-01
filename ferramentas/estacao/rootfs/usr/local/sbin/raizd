@@ -1,0 +1,64 @@
+#!/usr/bin/python3
+"""raizd: executa comandos como root a pedido do usuário shell (uid 2000) do adbd.
+
+O adbd do Android liga o no_new_privs ao derrubar privilégios, então setuid (su, doas) não
+funciona dentro do `adb shell`. Este serviço roda como root (iniciado pelo init) e escuta num
+socket Unix. O kernel informa o uid de quem conecta (SO_PEERCRED), e só o uid 2000 é aceito.
+
+Protocolo (quadros): o cliente manda [4 bytes tamanho][comando]. O servidor devolve quadros
+[1 byte tipo][4 bytes tamanho][dados], com tipo 'o' (saída) e, no fim, 'r' com o código de saída.
+"""
+import os
+import socket
+import struct
+import subprocess
+import threading
+
+SOCK = "/run/raiz.sock"
+UID_PERMITIDO = 2000
+
+
+def atende(conn: socket.socket) -> None:
+    with conn:
+        cred = conn.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, struct.calcsize("3i"))
+        _pid, uid, _gid = struct.unpack("3i", cred)
+        if uid not in (0, UID_PERMITIDO):
+            return
+        cab = conn.recv(4, socket.MSG_WAITALL)
+        if len(cab) < 4:
+            return
+        (n,) = struct.unpack(">I", cab)
+        cmd = conn.recv(n, socket.MSG_WAITALL).decode()
+        p = subprocess.Popen(["/bin/sh", "-c", cmd], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                             stdin=subprocess.DEVNULL, cwd="/root",
+                             env={"PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                                  "HOME": "/root"})
+        try:
+            while True:
+                bloco = p.stdout.read1(65536)
+                if not bloco:
+                    break
+                conn.sendall(b"o" + struct.pack(">I", len(bloco)) + bloco)
+            rc = p.wait()
+            conn.sendall(b"r" + struct.pack(">I", 4) + struct.pack(">i", rc))
+        except (BrokenPipeError, ConnectionResetError):
+            p.kill()
+
+
+def main() -> None:
+    try:
+        os.unlink(SOCK)
+    except FileNotFoundError:
+        pass
+    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    s.bind(SOCK)
+    os.chown(SOCK, UID_PERMITIDO, UID_PERMITIDO)
+    os.chmod(SOCK, 0o600)
+    s.listen(8)
+    while True:
+        conn, _ = s.accept()
+        threading.Thread(target=atende, args=(conn,), daemon=True).start()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,50 @@
+#!/bin/sh
+# Serviço de ADB da estação: sobe o adbd do Android (32 bits, bionic, isolado em /system)
+# sobre a FunctionFS e liga o gadget USB ao controlador. Chamado pelo init (respawn).
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+G=/sys/kernel/config/usb_gadget/g1
+UDC=5100000.udc-controller
+FFS=/dev/usb-ffs/adb
+LOG=/var/log/adbd.log
+LOG_MAX=1048576     # acima de 1 MB o log gira: o atual vai para adbd.log.1 (uma geração só)
+
+gira_log() {
+	[ "$(wc -c < $LOG 2>/dev/null || echo 0)" -gt $LOG_MAX ] || return 0
+	cp $LOG $LOG.1 && : > $LOG && echo "$(date '+%F %T') log girado (o anterior está em $LOG.1)" >> $LOG
+}
+
+# Desliga o gadget do controlador enquanto o adbd (re)inicia.
+[ -f $G/UDC ] && echo "" > $G/UDC 2>/dev/null
+
+mkdir -p $FFS
+grep -q " $FFS " /proc/mounts || mount -t functionfs -o uid=2000,gid=2000 adb $FFS
+
+gira_log
+echo "$(date '+%F %T') iniciando adbd" >> $LOG
+LD_LIBRARY_PATH=/system/lib /system/bin/adbd >> $LOG 2>&1 &
+PID=$!
+
+# O adbd grava os descritores no ep0; quando os endpoints aparecem, dá para ligar ao controlador.
+n=0
+while [ ! -e $FFS/ep1 ] && [ $n -lt 100 ] && kill -0 $PID 2>/dev/null; do sleep 0.1; n=$((n + 1)); done
+if [ -e $FFS/ep1 ]; then
+	echo $UDC > $G/UDC && echo "$(date '+%F %T') gadget ligado ao $UDC" >> $LOG
+else
+	echo "$(date '+%F %T') FFS não ficou pronta (adbd vivo? $(kill -0 $PID 2>/dev/null && echo sim || echo não))" >> $LOG
+fi
+# Com o cabo solto, o adbd fecha e reabre a FunctionFS, e o kernel desliga o gadget do controlador. No
+# Android quem religa é o init (pela propriedade sys.usb.ffs.ready); aqui, este laço religa quando os
+# endpoints voltam, e a conexão volta sozinha ao recolocar o cabo.
+# O adbd escreve no log com O_APPEND, então girar copiando e esvaziando (a cada ~60 s) não perde linhas.
+k=0
+while kill -0 $PID 2>/dev/null; do
+	if [ -e $FFS/ep1 ] && [ -z "$(cat $G/UDC 2>/dev/null)" ]; then
+		echo $UDC > $G/UDC 2>/dev/null && echo "$(date '+%F %T') gadget religado ao $UDC" >> $LOG
+	fi
+	k=$((k + 1))
+	[ $((k % 120)) -eq 0 ] && gira_log
+	sleep 0.5
+done
+wait $PID
+echo "$(date '+%F %T') adbd saiu com código $?" >> $LOG
+sleep 2

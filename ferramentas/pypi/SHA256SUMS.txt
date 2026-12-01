@@ -1,0 +1,4 @@
+e31b0f9fc49112538638040f38bfb19feefd7a5038340fc33f1607372f342052 *bumble-0.0.236-py3-none-any.whl
+d12553cccf2548a86cfedd28c8f3171690f5e8c064470c2b66170cc5848ecdef *hassil-3.12.1-py3-none-any.whl
+de9337922619421b62b9b1a84048634b3ac520e1d690a674ed246a2af7ce1fc5 *pyserial_asyncio-0.6-py3-none-any.whl
+3107f12ba9e2ffe11fc993adaed0e024e3897959c2bfa66ceeeafa7c9a2d107a *unicode_rbnf-2.5.1-py3-none-any.whl

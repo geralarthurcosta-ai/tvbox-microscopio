@@ -1,0 +1,40 @@
+# Repositório público: só código e documentação.
+# Tudo o que é dado pessoal, binário do fabricante, backup ou download refeito fica fora.
+
+# Backup da eMMC e senha
+/backup/
+
+# Dados da bancada (capturas, voz, boot/recovery do fabricante, cartão de backup)
+/dados/
+/fotos-box/
+
+# Configuração local do Claude Code
+/.claude/
+
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
+.venv-*/
+*.pyc
+
+# Downloads que se baixam de novo (hash no README)
+/ferramentas/alpine/
+/ferramentas/whisper/
+/ferramentas/platform-tools/
+/ferramentas/platform-tools-latest-windows.zip
+/ferramentas/google-usb-driver/
+/ferramentas/pypi/*.whl
+/ferramentas/drivers/
+/ferramentas/rnnoise/
+/ferramentas/aosp-avb/
+/ferramentas/aosp-mkbootimg/
+/ferramentas/aosp-test-keys/
+/ferramentas/adbd-android/
+/ferramentas/apk-uvc-camera/
+
+# Imagens geradas para gravar na box
+/ferramentas/estacao/*.img
+/ferramentas/estacao/*.cpio.gz
+/ferramentas/estacao/busybox.static
+/ferramentas/estacao/logo/*.bmp

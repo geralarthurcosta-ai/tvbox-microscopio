@@ -1,0 +1,47 @@
+#!/bin/busybox sh
+# init do initramfs da estação de microscópio.
+# Roda com o kernel 4.9 do fabricante, carregado pelo U-Boot a partir da partição recovery (fase 2)
+# ou boot (fase 4). Monta o Alpine que fica em /cache/alpine e entrega o controle ao init dele.
+# Se algo der errado, grava o motivo em /cache/estacao-boot.log (quando a cache monta) e reinicia
+# a box em 20 s. Como o pedido de recovery é apagado logo no começo, o reboot volta ao Android.
+
+/bin/busybox --install -s /bin
+export PATH=/bin
+
+mount -t devtmpfs devtmpfs /dev
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+
+MISC=/dev/mmcblk0p5
+CACHE=/dev/mmcblk0p7
+
+falha() {
+	echo "estacao: FALHA: $*" > /dev/kmsg
+	if mount -t ext4 "$CACHE" /mnt 2>/dev/null; then
+		{ date; echo "FALHA: $*"; dmesg; } > /mnt/estacao-boot.log
+		umount /mnt
+	fi
+	sleep 20
+	reboot -f
+}
+
+# Espera a eMMC aparecer.
+n=0
+while [ ! -b "$CACHE" ] && [ $n -lt 50 ]; do sleep 0.1; n=$((n + 1)); done
+[ -b "$CACHE" ] || falha "partição cache ($CACHE) não apareceu"
+
+# Apaga o campo "command" da mensagem do bootloader (misc), para o próximo boot ser normal.
+dd if=/dev/zero of="$MISC" bs=32 count=1 conv=notrunc 2>/dev/null
+
+mount -t ext4 -o rw,noatime "$CACHE" /mnt || falha "não montou a cache"
+[ -x /mnt/alpine/sbin/init ] || falha "/cache/alpine/sbin/init não existe"
+mount --bind /mnt/alpine /newroot || falha "bind de /cache/alpine falhou"
+
+# Mantém a cache montada dentro do Alpine, para logs e para o próprio Alpine enxergar a partição.
+mkdir -p /newroot/mnt/cache
+mount --move /mnt /newroot/mnt/cache
+
+mount --move /dev /newroot/dev
+umount /proc /sys
+echo "estacao: entrando no Alpine" > /newroot/dev/kmsg
+exec switch_root /newroot /sbin/init

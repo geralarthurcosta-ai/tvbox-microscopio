@@ -1,0 +1,9 @@
+#!/bin/sh
+# Desliga o Bluetooth por completo: controlador, UART e energia do chip.
+btmgmt -i hci0 power off >/dev/null 2>&1
+pkill -x bluetoothd 2>/dev/null
+pkill -x btattach 2>/dev/null
+sleep 0.5
+echo 0 > /sys/class/rfkill/rfkill0/state
+echo 0 > /sys/devices/virtual/misc/sunxi-wlan/rf-ctrl/power_state
+echo "Bluetooth desligado"

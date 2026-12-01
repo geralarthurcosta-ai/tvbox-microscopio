@@ -1,0 +1,12 @@
+# /etc/inittab da estação de microscópio (BusyBox init)
+::sysinit:/etc/rc.estacao
+::respawn:/root/microscopio.sh
+# ADB pela porta OTG (adbd do Android, isolado em /system)
+::respawn:/etc/rc.adbd
+# Comandos como root pedidos pelo usuário shell do adbd (socket /run/raiz.sock, só uid 2000)
+::respawn:/usr/local/sbin/raizd
+::respawn:/usr/local/sbin/btrc-servico
+# Console serial nos pads TX/RX da placa (para quando houver conversor USB-TTL 3,3 V)
+ttyS0::respawn:/sbin/getty -L 115200 ttyS0 vt100
+::ctrlaltdel:/sbin/reboot
+::shutdown:/etc/rc.desliga

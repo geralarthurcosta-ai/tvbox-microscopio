@@ -1,0 +1,23 @@
+#!/bin/sh
+# Aplica o modo fechado no hci0 já anexado: só LE, sem BR/EDR, não conectável, não descobrível,
+# sem anúncio, e com endereço aleatório estático próprio (guardado em /etc/estacao/bt-endereco).
+A_ARQ=/etc/estacao/bt-endereco
+if [ ! -s $A_ARQ ]; then
+  python3 - > $A_ARQ <<'PY'
+import os
+b = bytearray(os.urandom(6)); b[0] |= 0xC0          # endereço aleatório estático: 2 bits altos = 11
+print(':'.join('%02X' % x for x in b))
+PY
+fi
+A=$(cat $A_ARQ)
+m() { printf '> %-22s' "$*"; timeout 8 btmgmt -i hci0 "$@" </dev/null 2>&1 | tr '\n' ' ' | tail -c 120; echo " [rc=$?]"; }
+m power off
+m bredr off
+m le on
+m connectable off
+m discov off
+m advertising off
+m bondable on
+m static-addr $A
+m power on
+m info

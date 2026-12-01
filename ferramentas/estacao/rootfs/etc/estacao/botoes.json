@@ -1,0 +1,192 @@
+{
+ "mapa": {
+  "global": {
+   "power": "tela",
+   "mouse": "opcoes",
+   "home": "inicio",
+   "menu": "opcoes",
+   "tvzinha": "galeria"
+  },
+  "ao_vivo": {
+   "voltar": "reset",
+   "cima": "zoom+",
+   "baixo": "zoom-",
+   "esquerda": "mover_esq",
+   "direita": "mover_dir",
+   "ok": "foto",
+   "vol+": "brilho+",
+   "vol-": "brilho-",
+   "pg+": "zoom+",
+   "pg-": "zoom-",
+   "1": "zoom_min",
+   "2": "mover_cima",
+   "3": "zoom_max",
+   "4": "mover_esq",
+   "5": "centralizar",
+   "6": "mover_dir",
+   "7": "comparar",
+   "8": "mover_baixo",
+   "9": "gravar",
+   "0": "tela_limpa",
+   "del": "apagar_ultima",
+   "vermelho": "nomear_placa",
+   "verde": "foto",
+   "amarelo": "congelar",
+   "azul": "reticula",
+   "camera": "foto"
+  },
+  "galeria_placas": {
+   "voltar": "subir",
+   "cima": "sel_cima",
+   "baixo": "sel_baixo",
+   "ok": "abrir",
+   "pg+": "pagina_prox",
+   "pg-": "pagina_ant",
+   "del": "apagar",
+   "vermelho": "nomear_placa"
+  },
+  "galeria_grade": {
+   "voltar": "subir",
+   "cima": "cursor_cima",
+   "baixo": "cursor_baixo",
+   "esquerda": "cursor_esq",
+   "direita": "cursor_dir",
+   "ok": "abrir",
+   "pg+": "pagina_prox",
+   "pg-": "pagina_ant",
+   "del": "apagar",
+   "vermelho": "nomear_placa"
+  },
+  "galeria_item": {
+   "voltar": "subir",
+   "cima": "zoom+",
+   "baixo": "zoom-",
+   "esquerda": "anterior",
+   "direita": "proximo",
+   "ok": "tocar",
+   "pg+": "proximo",
+   "pg-": "anterior",
+   "1": "zoom_min",
+   "2": "mover_cima",
+   "3": "zoom_max",
+   "4": "mover_esq",
+   "5": "centralizar",
+   "6": "mover_dir",
+   "8": "mover_baixo",
+   "del": "apagar",
+   "verde": "ouvir_notas",
+   "amarelo": "anotacoes",
+   "azul": "marcar"
+  },
+  "marcacao": {
+   "menu": "—",
+   "voltar": "fim_marcacao",
+   "cima": "mira_cima",
+   "baixo": "mira_baixo",
+   "esquerda": "mira_esq",
+   "direita": "mira_dir",
+   "ok": "pino",
+   "del": "desfaz_pino",
+   "azul": "fim_marcacao"
+  },
+  "notas": {
+   "menu": "—",
+   "voltar": "fechar",
+   "cima": "sel_cima",
+   "baixo": "sel_baixo",
+   "ok": "tocar_nota",
+   "vol+": "volume+",
+   "vol-": "volume-",
+   "del": "apagar_nota",
+   "vermelho": "regravar_nota",
+   "verde": "fechar",
+   "amarelo": "editar_nota"
+  },
+  "opcoes": {
+   "mouse": "fechar",
+   "menu": "fechar",
+   "voltar": "fechar",
+   "cima": "sel_cima",
+   "baixo": "sel_baixo",
+   "ok": "executar"
+  },
+  "ajuda": {
+   "mouse": "fechar",
+   "menu": "fechar",
+   "voltar": "fechar",
+   "esquerda": "pagina_ant",
+   "direita": "pagina_prox",
+   "ok": "fechar",
+   "pg+": "pagina_prox",
+   "pg-": "pagina_ant"
+  },
+  "teclado": {
+   "mouse": "—",
+   "home": "cancelar",
+   "menu": "—",
+   "voltar": "cancelar",
+   "del": "apagar_letra",
+   "tvzinha": "—",
+   "vermelho": "cancelar",
+   "verde": "salvar"
+  },
+  "confirmacao": {
+   "home": "nao",
+   "voltar": "nao",
+   "ok": "sim",
+   "vermelho": "nao",
+   "verde": "sim"
+  }
+ },
+ "opcoes": {
+  "ao_vivo": [
+   "girar",
+   "ferramentas_ia",
+   "congelar",
+   "reticula",
+   "comparar",
+   "gravar",
+   "tela_limpa",
+   "nomear_placa",
+   "renomear_placa",
+   "apagar_placa",
+   "monitor",
+   "ajuda"
+  ],
+  "galeria_placas": [
+   "abrir",
+   "nomear_placa",
+   "apagar",
+   "ajuda"
+  ],
+  "galeria_grade": [
+   "abrir",
+   "apagar",
+   "nomear_placa",
+   "ajuda"
+  ],
+  "galeria_item": [
+   "girar_foto",
+   "ferramentas_ia",
+   "marcar",
+   "ouvir_notas",
+   "nova_nota",
+   "anotacoes",
+   "tocar",
+   "apagar_rajada",
+   "apagar",
+   "ajuda"
+  ],
+  "ferramentas_ia": [
+   "aumentar_resolucao",
+   "analisar_ia"
+  ],
+  "monitor": [
+   "tela_orientacao",
+   "tela_formato",
+   "tela_cor",
+   "tela_faixa",
+   "tela_detectar"
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+[project]
+name = "oficina"
+version = "0.1.0"
+description = "Atende a fila de aumento de resolução da estação de microscópio"
+requires-python = ">=3.12"
+dependencies = ["numpy", "opencv-python-headless", "pywebview>=6.2,<7"]
+
+[dependency-groups]
+dev = ["pytest>=8", "pillow"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = [".", "../scripts", "../mcp"]
+testpaths = ["tests"]

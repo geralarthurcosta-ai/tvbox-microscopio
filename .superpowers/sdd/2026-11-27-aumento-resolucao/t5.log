@@ -1,0 +1,24 @@
+.....................F........                                           [100%]
+================================== FAILURES ===================================
+_______________________________ test_le_rajada ________________________________
+
+tmp_path = WindowsPath('C:/Users/Retrobat/AppData/Local/Temp/pytest-of-Retrobat/pytest-54/test_le_rajada0')
+
+    def test_le_rajada(tmp_path):
+        foto = tmp_path / "P" / "0001_x.png"
+        foto.parent.mkdir()
+        foto.write_bytes(b"png")
+        cinza = np.tile(np.arange(480, dtype=np.uint8), (640, 1))
+        rajadas.grava(str(foto), [nv12(cinza)] * 24, {"n": 24, "w": 480, "h": 640, "formato": "nv12"})
+        dados, meta = rajadas.caminhos(str(foto))
+        quadros, info = filtro.le_rajada(dados, meta)
+        assert len(quadros) == 24 and quadros[0].shape == (640, 480, 3) and info["n"] == 24
+>       assert abs(int(quadros[0][10, 200, 1]) - 200) <= 2
+E       assert 14 <= 2
+E        +  where 14 = abs((214 - 200))
+E        +    where 214 = int(np.uint8(214))
+
+tests\test_filtro.py:71: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_filtro.py::test_le_rajada - assert 14 <= 2
+1 failed, 29 passed in 3.27s

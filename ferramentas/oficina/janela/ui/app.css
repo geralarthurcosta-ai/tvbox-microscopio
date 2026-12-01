@@ -1,0 +1,29 @@
+:root { color-scheme: dark; --fundo: #14171b; --painel: #1d2227; --texto: #eceff2; --cinza: #aab2ba; --acento: #40c4aa; --alerta: #f0aa3c; --erro: #e64842; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.4 "Segoe UI", system-ui, sans-serif; background: var(--fundo); color: var(--texto); }
+header { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid #2a3036; }
+h1 { margin: 0; font-size: 20px; font-weight: 600; }
+h2 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--cinza); }
+main { padding: 16px 20px; display: grid; gap: 18px; }
+section { background: var(--painel); border-radius: 10px; padding: 14px 16px; }
+.selo { padding: 3px 10px; border-radius: 999px; font-size: 13px; background: #2a3036; color: var(--cinza); }
+.selo.ok { background: rgba(64, 196, 170, .18); color: var(--acento); }
+.selo.fora { background: rgba(230, 72, 66, .18); color: var(--erro); }
+.lista { list-style: none; margin: 0; padding: 0; }
+.lista li { padding: 4px 0; border-bottom: 1px solid #2a3036; }
+.lista li:last-child { border-bottom: 0; }
+.vazio { margin: 0; color: var(--cinza); }
+.camadas { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.camada { padding: 4px 10px; border-radius: 6px; background: #2a3036; color: var(--cinza); font-size: 13px; }
+.camada.feita { color: var(--texto); }
+.camada.agora { background: var(--alerta); color: #14171b; font-weight: 600; }
+.pronta { padding: 10px 0; border-bottom: 1px solid #2a3036; }
+.pronta:last-child { border-bottom: 0; }
+.pronta .titulo { display: flex; justify-content: space-between; gap: 12px; }
+.pronta .info { color: var(--cinza); font-size: 13px; }
+.pronta.erro .titulo { color: var(--erro); }
+.par { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.par figure { margin: 0; }
+.par img { width: 100%; border-radius: 6px; background: #000; image-rendering: auto; }
+.par figcaption { font-size: 12px; color: var(--cinza); margin-top: 2px; }
+.leitura { margin-top: 6px; font-size: 16px; color: var(--acento); font-family: Consolas, "Cascadia Mono", monospace; }

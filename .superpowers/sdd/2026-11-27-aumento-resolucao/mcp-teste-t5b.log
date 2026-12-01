@@ -1,0 +1,48 @@
+processamento: ok (alinhamento achou 3.60 px, erro médio 0.00)
+super-resolução: ok (ganho sobre o Lanczos: com tremor +3.5 dB, parado +1.3 dB)
+escorregão: ok (10 de 10 quadros, deslocamento máx. 16.4 px)
+localizar_marcacao: ok (chip (142, 222, 343, 423), 3 linhas)
+{
+ "placa": "Teste-Oficina",
+ "zoom": 1.0,
+ "congelado": false,
+ "reticula": false,
+ "camera": true,
+ "fps": 30.2,
+ "ultima_foto": "/mnt/fotos/Teste-Oficina/0005_20261127-194258.png",
+ "hora_valida": true,
+ "brilho": 65,
+ "gravando": null,
+ "galeria": true,
+ "comparar": 0,
+ "ocultar": {
+  "ao_vivo": 0,
+  "galeria": 0
+ },
+ "rotacao": 270,
+ "quadro": "480x640",
+ "foco": null,
+ "rajada": null
+}
+Modulo-Carregador: 7 fotos, 1 vídeos, 2 com anotações
+Teste-Oficina: 6 fotos, 0 vídeos, 2 com anotações
+ranho-de-aids: 2 fotos, 0 vídeos, 0 com anotações
+
+Placa aberta na estação: Teste-Oficina
+Captura salva em C:\Users\Retrobat\Desktop\tvbox-microscopio\dados\capturas\teste-mcp.png
+fonte: tela (zoom 1.0x, brilho 65), quadro 480x640
+medidas (480x640 px): nitidez 284, mediana 125, p5 71, p95 247, saturados 4.4%, pretos 0.0%
+mostrada 480x640 PNG
+Captura salva em C:\Users\Retrobat\Desktop\tvbox-microscopio\dados\capturas\teste-mcp-girar.png
+fonte: tela (zoom 1.0x, brilho 65), quadro 480x640 -> recorte 0.25,0.25,0.75,0.75, realce, girada 90°, ampliada 3.00x
+medidas (240x320 px): nitidez 289, mediana 147, p5 118, p95 248, saturados 3.5%, pretos 0.0%
+mostrada 960x720 PNG
+fonte: tela (zoom 1.0x, brilho 65), região 0.25,0.25,0.75,0.75
+medidas (240x320 px): nitidez 294, mediana 147, p5 118, p95 247, saturados 3.4%, pretos 0.0%
+Captura salva em C:\Users\Retrobat\Desktop\tvbox-microscopio\dados\capturas\teste-mcp-media.png; média alinhada de 3 quadros em C:\Users\Retrobat\Desktop\tvbox-microscopio\dados\capturas\teste-mcp-media-media3.png (deslocamento máx. 0.0 px)
+fonte: tela (zoom 1.0x, brilho 65), quadro 480x640 -> recorte 0.25,0.25,0.75,0.75
+medidas (240x320 px): nitidez 165, mediana 147, p5 119, p95 247, saturados 3.2%, pretos 0.0%
+mostrada 240x320 PNG 
+(3.5 s)
+rajada: 6 quadros 480x640 em 3.0 s
+box: ok

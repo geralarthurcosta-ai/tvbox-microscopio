@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Galeria da estação em JSON, para o PC (fase 5, servidor MCP).
+
+Só leitura. Roda como o usuário do adb shell (uid 2000): /mnt/fotos é legível por todos.
+Formato das pastas: ver /root/placas.py.
+
+Saída: {"placas": [{"nome", "criada", "itens": [{"arquivo", "num", "tipo", "bytes", "original",
+        "pinos": [{n, x, y, quando}], "notas": [{texto, audio, pino, quando}], "analises": [leitura com IA]}]}]}
+Placas na ordem da mais recente (maior número de item) para a mais antiga.
+"""
+import json
+import os
+import sys
+
+FOTOS = "/mnt/fotos"
+OCULTAS = {"lost+found"}
+
+
+def le_json(caminho, padrao):
+    try:
+        with open(caminho, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return padrao
+
+
+def itens(pasta):
+    saida = []
+    for nome in sorted(os.listdir(pasta)):
+        if not nome.endswith((".png", ".mp4")):
+            continue
+        base = os.path.splitext(nome)[0]
+        anot = le_json(os.path.join(pasta, base + ".anot.json"), {})
+        saida.append({
+            "arquivo": nome,
+            "num": int(nome[:4]) if nome[:4].isdigit() else None,
+            "tipo": "video" if nome.endswith(".mp4") else "foto",
+            "bytes": os.path.getsize(os.path.join(pasta, nome)),
+            "original": os.path.exists(os.path.join(pasta, ".originais", nome)),
+            "pinos": anot.get("pinos", []),
+            "notas": anot.get("notas", []),
+            "analises": anot.get("analises", []),
+        })
+    return saida
+
+
+def main():
+    placas = []
+    if os.path.isdir(FOTOS):
+        for nome in os.listdir(FOTOS):
+            pasta = os.path.join(FOTOS, nome)
+            if nome.startswith(".") or nome in OCULTAS or not os.path.isdir(pasta):
+                continue
+            meta = le_json(os.path.join(pasta, "placa.json"), {})
+            criada = meta.get("criada")
+            if not criada or criada < "2025":          # criada antes de o relógio ser acertado
+                criada = None                          # (o PC mostra "data desconhecida")
+            placas.append({"nome": nome, "criada": criada, "itens": itens(pasta)})
+    placas.sort(key=lambda p: -max([i["num"] or 0 for i in p["itens"]] + [0]))
+    json.dump({"placas": placas}, sys.stdout, ensure_ascii=False)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "estacao-microscopio": {
+      "command": "C:\\Users\\Retrobat\\Desktop\\tvbox-microscopio\\ferramentas\\.venv-mcp\\Scripts\\python.exe",
+      "args": [
+        "C:\\Users\\Retrobat\\Desktop\\tvbox-microscopio\\ferramentas\\mcp\\estacao_mcp.py"
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+#!/bin/sh
+# Serviço do controle remoto Bluetooth (chamado pelo inittab; o init reinicia se sair).
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+cd /usr/local/sbin || exit 1
+python3 /usr/local/sbin/btrc.py >> /var/log/btrc.log 2>&1
+echo "$(date '+%F %T') btrc.py saiu com código $?" >> /var/log/btrc.log
+sleep 5

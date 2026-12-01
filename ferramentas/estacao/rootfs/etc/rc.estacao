@@ -1,0 +1,66 @@
+#!/bin/sh
+# Inicialização do sistema da estação de microscópio. Chamado pelo BusyBox init (sysinit).
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+LOG=/mnt/cache/estacao-boot.log
+
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mkdir -p /dev/pts /dev/shm /run /tmp
+mount -t devpts devpts /dev/pts
+mount -t tmpfs -o mode=1777 tmpfs /dev/shm
+mount -t tmpfs -o mode=0755 tmpfs /run
+mount -t tmpfs -o mode=1777 tmpfs /tmp
+
+hostname estacao-microscopio
+
+{
+	echo "===== boot $(date '+%F %T')"
+	# Módulos da câmera UVC (vieram de /vendor/modules do Android; mesmo kernel 4.9.170)
+	for m in videobuf2-core videobuf2-memops videobuf2-vmalloc videobuf2-v4l2 uvcvideo; do
+		insmod /lib/modules/4.9.170/$m.ko && echo "módulo $m ok" || echo "módulo $m FALHOU"
+	done
+
+	# Partição de fotos (antiga UDISK do Android, reformatada em ext4 com o rótulo "fotos")
+	mkdir -p /mnt/fotos
+	if mount -t ext4 -o noatime /dev/mmcblk0p17 /mnt/fotos; then
+		echo "fotos montada: $(df -h /mnt/fotos | awk 'NR==2 {print $4}') livres"
+	else
+		echo "fotos NÃO montou"
+	fi
+
+	# Compatibilidade de caminho com o Android: o programa usa /dev/graphics/fb0
+	mkdir -p /dev/graphics
+	[ -e /dev/graphics/fb0 ] || ln -s /dev/fb0 /dev/graphics/fb0
+
+	# Porta OTG em modo device (canal com o PC). Ler este atributo faz a troca.
+	cat /sys/devices/platform/soc/usbc0/usb_device > /dev/null 2>&1
+
+	# Gadget USB igual ao do Android (mesmo VID/PID, serial e MS OS descriptors), para o Windows
+	# reconhecer o ADB com o driver WinUSB que já está instalado. Só a função ADB (FunctionFS).
+	mkdir -p /sys/kernel/config
+	grep -q " /sys/kernel/config " /proc/mounts || mount -t configfs none /sys/kernel/config
+	G=/sys/kernel/config/usb_gadget/g1
+	SERIAL=$(sed -n 's/.*androidboot.serialno=\([^ ]*\).*/\1/p' /proc/cmdline)
+	mkdir -p $G/strings/0x409 $G/configs/b.1/strings/0x409 $G/functions/ffs.adb
+	echo 0x1f3a > $G/idVendor
+	echo 0x1007 > $G/idProduct
+	echo 0x0440 > $G/bcdDevice
+	echo 0x0200 > $G/bcdUSB
+	echo "Google" > $G/strings/0x409/manufacturer
+	echo "Hightv UP+" > $G/strings/0x409/product
+	echo "${SERIAL:-estacao}" > $G/strings/0x409/serialnumber
+	echo "adb" > $G/configs/b.1/strings/0x409/configuration
+	echo 500 > $G/configs/b.1/MaxPower
+	echo 1 > $G/os_desc/use
+	echo 0x1 > $G/os_desc/b_vendor_code
+	echo MSFT100 > $G/os_desc/qw_sign
+	[ -e $G/os_desc/b.1 ] || ln -s $G/configs/b.1 $G/os_desc/b.1
+	[ -e $G/configs/b.1/f1 ] || ln -s $G/functions/ffs.adb $G/configs/b.1/f1
+	echo "gadget USB configurado (serial ${SERIAL:-estacao})"
+
+	echo "dispositivos: $(ls /dev/fb* /dev/video* /dev/disp 2>&1 | tr '\n' ' ')"
+	echo "rede: $(ls /sys/class/net | tr '\n' ' ') (nenhuma é configurada)"
+} >> "$LOG" 2>&1
+
+dmesg > /mnt/cache/estacao-dmesg.txt 2>/dev/null
+exit 0

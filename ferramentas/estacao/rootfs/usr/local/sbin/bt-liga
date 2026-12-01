@@ -1,0 +1,20 @@
+#!/bin/sh
+# Liga o Bluetooth da box (Barrot BR8052, só BT 5.0, no UART1) em modo fechado: só LE,
+# sem BR/EDR, não conectável, não descobrível e sem anúncio. Sem firmware externo (usa a ROM do chip).
+set -e
+R=/sys/devices/virtual/misc/sunxi-wlan/rf-ctrl/power_state
+echo 1 > $R                                 # energia do módulo (wlan_regon), exigida pelo chip BT
+echo 1 > /sys/class/rfkill/rfkill0/state    # bt_rst
+sleep 1
+pkill -x btattach 2>/dev/null || true
+btattach -P h4 -S 115200 -B /dev/ttyS1 >/var/log/btattach.log 2>&1 &
+for i in 1 2 3 4 5 6 7 8 9 10; do [ -e /sys/class/bluetooth/hci0 ] && break; sleep 0.5; done
+[ -e /sys/class/bluetooth/hci0 ] || { echo "hci0 não apareceu"; exit 1; }
+btmgmt -i hci0 power off >/dev/null
+btmgmt -i hci0 bredr off
+btmgmt -i hci0 le on
+btmgmt -i hci0 connectable off
+btmgmt -i hci0 discov off
+btmgmt -i hci0 advertising off
+btmgmt -i hci0 power on
+btmgmt -i hci0 info
